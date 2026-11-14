@@ -3,7 +3,7 @@
 A count of who is actually on ECX: how many entities split ECX from their bitcoin,
 how many accounts hold the wrapped token, and how thin the market underneath them is.
 
-**Read it:** https://YOUR-USERNAME.github.io/ecx-census/
+**Read it:** https://ChumBoxBaron.github.io/ecx-census/
 
 ## What this is
 
