@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ECX census — charts</title>
+<style>
+  :root{
+    --bg:#0a0c10; --panel:#12161c; --line:#232a34;
+    --tx:#e9edf2; --muted:#98a2ae; --dim:#5d6673;
+    --orange:#f7931a; --blue:#5aa9f7; --green:#3fb950;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--tx);
+    font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;
+    -webkit-font-smoothing:antialiased}
+  .wrap{max-width:980px;margin:0 auto;padding:56px 26px 100px}
+  .kicker{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--orange);font-weight:700}
+  h1{font-size:clamp(32px,5vw,46px);line-height:1.07;letter-spacing:-.025em;margin:14px 0 12px}
+  .sub{color:var(--muted);font-size:19px;max-width:62ch}
+  .meta{color:var(--dim);font-size:14px;margin-top:14px}
+  .back{display:inline-block;margin-top:18px;font-size:14px;color:var(--blue);text-decoration:none}
+  .back:hover{text-decoration:underline}
+
+  figure{margin:38px 0 0;background:var(--panel);border:1px solid var(--line);
+    border-radius:14px;padding:18px}
+  figure img{width:100%;height:auto;border-radius:10px;display:block}
+  figcaption{padding:16px 6px 4px;color:#cfd6de;font-size:16px}
+  figcaption b{color:var(--tx)}
+  .note{color:var(--dim);font-size:14px;margin-top:10px;padding:0 6px 4px}
+
+  h2{font-size:24px;letter-spacing:-.02em;margin:44px 0 10px}
+  p{color:#cfd6de;font-size:16px;margin-bottom:10px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;
+    padding:20px 22px;margin:16px 0}
+  .card h3{font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--dim);
+    font-weight:700;margin-bottom:8px}
+  ul{margin:6px 0 0 20px;color:#cfd6de;font-size:16px}
+  li{margin-bottom:6px}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;
+    background:#0e1319;padding:1px 5px;border-radius:3px;border:1px solid #1b222b}
+  footer{margin-top:46px;padding-top:20px;border-top:1px solid var(--line);
+    color:var(--dim);font-size:14px;line-height:1.7}
+  a{color:var(--blue);text-decoration:none}
+  a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">ECX census · charts</div>
+  <h1>Four pictures of a thin base.</h1>
+  <p class="sub">Every chart comes from the same cleaned dataset as the one-pager.
+     Pies show composition at a glance; the exact numbers sit beside each slice,
+     because a 0.6% slice is invisible and a pie cannot carry a caveat.</p>
+  <div class="meta">Figures read 7 December 2026 · sources public · wallet counts, not people</div>
+  <a class="back" href="./">← back to the method and proof page</a>
+
+  <figure>
+    <img src="charts/entities-activity.png" alt="Donut: 99.1% of entities made one native transaction">
+    <figcaption><b>1 · The claim base is one-and-done.</b> Of 5,538 entities that ever
+      moved ECX natively, <b>5,490 (99.1%) made exactly one transaction</b>. Only 48
+      came back for a second. This is what a claim campaign looks like: people show up
+      once, take the free coin, and leave.</figcaption>
+    <div class="note">A donut is the right shape here because the story is "almost all
+      of it" — the 0.9% sliver is the point. Method: native inputs clustered by
+      common-input ownership; a transaction touching two clusters is assigned to the
+      first input's cluster.</div>
+  </figure>
+
+  <figure>
+    <img src="charts/entities-value.png" alt="Two donuts: entities vs value by size band">
+    <figcaption><b>2 · Count and value invert.</b> 82.2% of entities moved less than
+      1 ECX, but they account for <b>1.7% of the value</b>. The 3.3% who moved 10 ECX
+      or more account for <b>91.3%</b>. The base is broad and small; the value is
+      narrow and large.</figcaption>
+    <div class="note">Two donuts, same colours, same bands. This is the honest way to
+      use a pie for a skewed distribution: show the count and the value side by side
+      rather than one pie that implies the average. The 10+ band is not a "whale"
+      category — it contains launch claims, operator consolidations and the custodian
+      pipeline.</div>
+  </figure>
+
+  <figure>
+    <img src="charts/holders.png" alt="Two donuts: 152 accounts vs 47,046 ECX by band">
+    <figcaption><b>3 · 152 full-coin holders: 17% of accounts, 96% of supply.</b>
+      Of the accounts holding at least one ECX, 86 (56.6%) hold 1–10, 40 (26.3%) hold
+      10–100, and <b>26 (17.1%) hold 100+ — and those 26 hold 96.4% of the supply</b>.
+      One of the 26 is the Orca pool.</figcaption>
+    <div class="note">This pair is the cleanest "accounts vs supply" cut in the
+      dataset, and the one least affected by the replay ambiguity: balances are read
+      directly from the token mint and sum to the supply exactly. It is still token
+      accounts, not people — and after the November exploit, some of these accounts
+      may not be redeemable claims at all.</div>
+  </figure>
+
+  <figure>
+    <img src="charts/buckets.png" alt="Donut and table: the busy week split into claims and pipeline">
+    <figcaption><b>4 · The busy week is claims plus one exit.</b> In the final week,
+      1,394 small transactions moved 284 ECX (5.5%) while <b>74 large transactions
+      moved 3,725 ECX (72.5%)</b>. The bridge's own payouts show <b>3,210.5 wECX
+      going to one Solana address</b> — 62.5% of the week's value, 86% of the large
+      band.</figcaption>
+    <div class="note">The four buckets are a classification, not four disjoint pies:
+      operator sweeps and the pipeline both sit inside the 10+ band. The pie can show
+      the value split; the table underneath says which buckets are measured, partial,
+      or not separated.</div>
+  </figure>
+
+  <h2>How to read these without being fooled</h2>
+  <div class="card">
+    <h3>Three rules</h3>
+    <ul>
+      <li><b>Pie = composition, not trend.</b> None of these charts shows growth over
+        time; the weekly growth curve is in the method page.</li>
+      <li><b>Small slices need labels.</b> A 0.6% wedge is a hairline. The number
+        beside it is the claim; the wedge is the impression.</li>
+      <li><b>Counts and values move in opposite directions.</b> That is the whole
+        census in one sentence: many wallets, few owners; many claims, one exit.</li>
+    </ul>
+  </div>
+
+  <h2>The four buckets, defined</h2>
+  <div class="card">
+    <h3>What each one means and how it is measured</h3>
+    <ul>
+      <li><b>Claim / organic</b> — a self-custodial holder splits a pre-fork coin and
+        keeps the ECX. Measured as the small-transaction tail.</li>
+      <li><b>Custodian liquidation / pipeline</b> — a custodian or OTC desk splits
+        customer BTC and routes the ECX to the bridge to sell. Measured by large
+        transactions plus the bridge payouts to the known Solana destination.</li>
+      <li><b>Operator consolidation</b> — 1,000-input sweeps that merge many addresses
+        into one entity. Partially measured: the sweeps are visible, the operator is
+        not labelled.</li>
+      <li><b>Infrastructure / issuance</b> — GARP helper transactions, dusting, and
+        coinbase/mining. Not separated in this pass.</li>
+    </ul>
+  </div>
+
+  <footer>
+    <b>Source data:</b> <code>data.json</code>, <code>entity-stats.json</code>,
+    <code>holders-and-market.json</code>, and the bridge bot's payout messages for the
+    HTBZ figure. The charts are rendered from those files by
+    <code>scripts/census-charts.py</code>; they are not hand-drawn.<br><br>
+    <b>Corrections welcome.</b> If a number here contradicts the method page, the chart
+    is the error.
+  </footer>
+</div>
+</body>
+</html>

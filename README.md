@@ -18,6 +18,11 @@ that supports it, and the way it could be wrong.
 - **35** wallets traded in the last 24 hours; median trade **$15**
 - **47%** of wECX supply is unaccounted for after the November wrap-server exploit (CLAIMED)
 
+**Charts:** [charts.html](charts.html) — the claim base is one-and-done (99.1%),
+count and value invert (3.3% of entities hold 91.3% of value), 152 full-coin
+holders are 17% of accounts and 96% of supply, and the final week is 5.5%
+organic claims against 72.5% custodian liquidation.
+
 ## What changed since 14 November
 
 | Metric | 14 Nov | 7 Dec |
