@@ -443,6 +443,29 @@ print(len(a),'trades',len(c),'wallets',c.most_common(3))"</pre>
          cumulative count was 3,720. The final week is exactly the period in which
          replay-harvested custodian withdrawals would show up as new "splitters".</div>
     </div>
+
+    <div class="card">
+      <h3>The busy week is two different things</h3>
+      <p>Coinholio's replay-dump work, checked against the bridge bot's own payout
+         messages, splits the final week cleanly. The <i>count</i> is mostly claims; the
+         <i>value</i> is mostly one seller leaving.</p>
+      <table>
+        <tr><th>Layer</th><th class="n">Count</th><th class="n">Value</th></tr>
+        <tr><td>Small claims (&lt; 1 ECX)</td><td class="n">1,394 txs</td><td class="n">284 ECX (5.5%)</td></tr>
+        <tr><td>Large splits (≥ 10 ECX)</td><td class="n">74 txs</td><td class="n">3,725 ECX (72.5%)</td></tr>
+        <tr><td>Bridge inflow to <code>HTBZ…</code></td><td class="n">47 payouts</td><td class="n">3,210.5 wECX (62.5%)</td></tr>
+        <tr><td>Operator sweeps</td><td class="n">1,000-input txs</td><td class="n">many addresses, few entities</td></tr>
+        <tr><td>The dumper's mining</td><td class="n">~45 of 65 blocks</td><td class="n">one 12-06 window</td></tr>
+      </table>
+      <p style="margin-top:12px">The bridge payouts to one Solana address
+         (<code>HTBZUpxEydmvMYXQmA5SccR2vKhKDXJQE3RcfkWXDwj5</code>) are parsed from the
+         bridge's own Telegram messages; the address held <b>504 wECX</b> when read on
+         7 Dec, so it is flow-through, not a holder. The mining share is the 12-06
+         window in the replay note, not a full-period measurement.</p>
+      <div class="warn"><b>What this changes:</b> do not say "the project is busy". Say
+         "the claim layer is busy; the value layer is one seller leaving." The wallet
+         count survives. The volume, the value and the chain-liveness reading do not.</div>
+    </div>
   </section>
 
   <!-- ============================================================ FAQ -->
