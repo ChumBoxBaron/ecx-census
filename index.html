@@ -24,6 +24,14 @@
   .sub{color:var(--muted);font-size:19px;max-width:60ch}
   .meta{color:var(--dim);font-size:14px;margin-top:16px}
 
+  .liveband{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;
+    margin:22px 0 4px;padding:12px 16px;background:var(--panel);border:1px solid var(--line);
+    border-radius:10px;font-size:14px;color:var(--muted)}
+  .liveband .dot{width:7px;height:7px;border-radius:50%;background:var(--green);
+    display:inline-block;margin-right:6px;animation:p 2s infinite}
+  .liveband b{color:var(--tx);font-variant-numeric:tabular-nums}
+  @keyframes p{50%{opacity:.35}}
+
   nav{margin:34px 0 10px;padding:18px 20px;background:var(--panel);border:1px solid var(--line);
     border-radius:12px}
   nav h2{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);
@@ -49,11 +57,13 @@
   .b-meas{background:#10251a;color:var(--green);border:1px solid #1d3a24}
   .b-heur{background:#2a1f0c;color:var(--orange);border:1px solid #3d2e14}
   .b-infer{background:#1e1630;color:var(--purple);border:1px solid #2f2540}
+  .b-live{background:#0c1d2a;color:var(--blue);border:1px solid #14303d}
 
   table{width:100%;border-collapse:collapse;font-size:15px;margin:6px 0 2px}
   th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
   th{color:var(--dim);font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;font-weight:600}
   td.n{text-align:right;font-variant-numeric:tabular-nums;font-family:var(--mono);font-size:14px}
+  tr.hi td{color:var(--tx);font-weight:650}
 
   pre{background:#070a0d;border:1px solid var(--line);border-radius:8px;padding:14px 16px;
     overflow-x:auto;margin:10px 0;font-family:var(--mono);font-size:13px;line-height:1.55;
@@ -67,10 +77,15 @@
   .limit b{color:var(--red)}
   .check{border-left:2px solid var(--green);padding-left:14px;margin-top:12px}
   .check b{color:var(--green)}
+  .warn{border-left:2px solid var(--orange);padding-left:14px;margin-top:12px}
+  .warn b{color:var(--orange)}
 
   footer{margin-top:56px;padding-top:24px;border-top:1px solid var(--line);
     color:var(--dim);font-size:14px;line-height:1.7}
   footer b{color:var(--muted)}
+
+  .topimg{width:100%;height:auto;border:1px solid var(--line);border-radius:12px;margin:26px 0 4px}
+  .small{color:var(--dim);font-size:14px;margin-top:8px}
 </style>
 </head>
 <body>
@@ -81,40 +96,56 @@
   <p class="sub">Each claim below has three parts: what was measured, the exact query,
      and the way it could be wrong. If a number here contradicts the image, the image is
      the error.</p>
-  <div class="meta">Figures read 14 November 2026 · all sources public · no API keys</div>
+  <div class="meta">Figures read 7 December 2026 · all sources public · no API keys</div>
 
-  <img src="ecx-census-onepager.png" alt="The one-pager this page checks"
-       style="width:100%;height:auto;border:1px solid var(--line);border-radius:12px;margin:26px 0 4px">
-  <p style="color:var(--dim);font-size:14px;margin-top:8px">The page being checked.</p>
+  <div class="liveband" id="liveband">
+    <span><span class="dot"></span><span id="lb-label">live</span></span>
+    <span>ECX tip <b id="lb-tip">986,935</b></span>
+    <span><b id="lb-blocks">13,207</b> blocks since fork</span>
+    <span><b id="lb-days">38.8</b> days</span>
+    <span>wECX <b id="lb-price">$19.79</b></span>
+    <span>24h vol <b id="lb-vol">$17.0k</b></span>
+    <span><b id="lb-traders">35</b> traders</span>
+  </div>
+
+  <a href="ecx-census-onepager.png"><img class="topimg" src="ecx-census-onepager.png"
+     alt="The one-pager this page checks"></a>
+  <p class="small">The page being checked. <a href="ecx-census-onepager.png">Full-size PNG</a>
+     · <a href="data.json">data.json</a> · <a href="live.json">live.json</a></p>
 
   <nav>
     <h2>Claims on the one-pager</h2>
     <ol>
-      <li><a href="#c1">2,821 entities split ECX from their bitcoin</a></li>
-      <li><a href="#c2">845 / 529 / 276 / 164 / 73 / 24 — the wECX ladder</a></li>
-      <li><a href="#c3">Two wallets made 34% of trades, holding ~1 ECX</a></li>
-      <li><a href="#c4">24 accounts hold 95% of supply</a></li>
+      <li><a href="#c1">5,538 entities have split ECX from their bitcoin</a></li>
+      <li><a href="#c2">888 → 473 → 242 → 152 → 66 → 26 — the wECX ladder</a></li>
+      <li><a href="#c3">The market is 35 wallets, not hundreds</a></li>
+      <li><a href="#c4">26 accounts hold 96% — and 47% of supply is unaccounted</a></li>
       <li><a href="#c5">The two populations cannot be linked</a></li>
+      <li><a href="#changed">What changed since 14 November</a></li>
+      <li><a href="#faq">Questions this will attract</a></li>
+      <li><a href="#raw">Raw exports</a></li>
     </ol>
   </nav>
 
   <!-- ============================================================ 1 -->
   <section id="c1">
-    <h2 class="sec">1 · 2,821 entities split ECX from their bitcoin</h2>
-    <p class="claim">Claim: <b>2,821</b> distinct entities spent a pre-fork coin on ECX in
+    <h2 class="sec">1 · 5,538 entities have split ECX from their bitcoin</h2>
+    <p class="claim">Claim: <b>5,538</b> distinct entities spent a pre-fork coin on ECX in
       a transaction that does not exist on Bitcoin. <span class="badge b-heur">heuristic</span></p>
 
     <div class="card">
-      <h3>Why this needs four steps</h3>
+      <h3>Why this needs four steps (and now a fifth)</h3>
       <p>ECX is a copy of Bitcoin's UTXO set, so any Bitcoin transaction spending an
          unsplit coin is also valid on ECX. Counting "transactions that spend an old
          coin" would therefore count Bitcoin's own traffic. The filter has to run:</p>
       <ol style="margin-left:20px;color:#cfd6de">
-        <li>Parse every block from 973,729 to 984,210 from raw bytes.</li>
+        <li>Parse every block from 973,729 to 986,935 from raw bytes.</li>
         <li>Track the set of txids created since the fork; any input outside that set
             spends a pre-fork coin.</li>
-        <li>Compare each such txid against Bitcoin's txids for the same period; if it
-            exists there, discard it.</li>
+        <li>Compare each such txid against Bitcoin's confirmed txids for the same period;
+            if it exists there, discard it.</li>
+        <li>Compare the survivors against Bitcoin's <i>unconfirmed</i> mempool. A pending
+            Bitcoin transaction is still a Bitcoin transaction, not ECX-native activity.</li>
         <li>Cluster what remains by common-input ownership.</li>
       </ol>
     </div>
@@ -123,66 +154,74 @@
       <h3>What came out</h3>
       <table>
         <tr><th>Step</th><th class="n">Count</th></tr>
-        <tr><td>Blocks parsed</td><td class="n">10,482</td></tr>
-        <tr><td>Transactions in those blocks</td><td class="n">3,293,885</td></tr>
-        <tr><td>Spend a pre-fork coin</td><td class="n">522,604</td></tr>
-        <tr><td>…also exist on Bitcoin (replays)</td><td class="n">518,285</td></tr>
-        <tr><td>…genuinely ECX-only</td><td class="n">4,319</td></tr>
-        <tr><td>…with an attributable spender</td><td class="n">3,623</td></tr>
-        <tr><td>Distinct addresses</td><td class="n">4,692</td></tr>
-        <tr><td><b>Entities after clustering</b></td><td class="n"><b>2,821</b></td></tr>
+        <tr><td>Blocks parsed</td><td class="n">13,207</td></tr>
+        <tr><td>Transactions in those blocks</td><td class="n">4,843,460</td></tr>
+        <tr><td>Spend a pre-fork coin</td><td class="n">1,101,438</td></tr>
+        <tr><td>…also confirmed on Bitcoin (replays)</td><td class="n">1,093,686</td></tr>
+        <tr><td>…ECX-only candidates</td><td class="n">7,752</td></tr>
+        <tr><td>…also sitting in Bitcoin's mempool</td><td class="n">1,243</td></tr>
+        <tr><td>…cleaned native transactions</td><td class="n">6,509</td></tr>
+        <tr><td>…with an attributable spender</td><td class="n">5,714</td></tr>
+        <tr><td>Distinct addresses</td><td class="n">11,330</td></tr>
+        <tr class="hi"><td><b>Entities after clustering</b></td><td class="n"><b>5,538</b></td></tr>
       </table>
+      <p style="margin-top:12px">The 1,243 mempool transactions are <b>16.0%</b> of the raw
+         ECX-only set. They are mostly withdrawals broadcast to Bitcoin that sat unconfirmed
+         and were replayed onto ECX. Counting them as native would have overstated the
+         splitter base by about a sixth.</p>
     </div>
 
     <div class="card">
       <h3>Check it yourself</h3>
       <p>Tip height and one block's transaction count — no key, no tooling:</p>
       <pre>curl -s https://explorer.ecash.com/api/blocks/tip/height
-# 984210 at time of writing
+# 986935 at time of writing
 
-HASH=$(curl -s https://explorer.ecash.com/api/block-height/984207)
-curl -s https://explorer.ecash.com/api/block/$HASH | head -c 200
+HASH=$(curl -s https://explorer.ecash.com/api/block-height/986900)
 curl -s https://explorer.ecash.com/api/block/$HASH/txids | python -c "import json,sys;print(len(json.load(sys.stdin)))"
-# 3328 — matches tx_count in the block header</pre>
+# 3600 — matches tx_count in the block header</pre>
       <p>Then take any transaction and ask Bitcoin whether it exists:</p>
       <pre>curl -s -o /dev/null -w "%{http_code}\n" https://mempool.space/api/tx/&lt;txid&gt;
-# 200 = replay (excluded), 404 = ECX-only (counted)</pre>
+# 200 = exists on Bitcoin (excluded), 404 = ECX-only (counted)</pre>
     </div>
 
     <div class="card">
       <h3>Validation performed</h3>
-      <ul>
-        <li>Parser reproduces <b>3,328 of 3,328</b> explorer txids for block 984,207.</li>
-        <li>40 sampled "native" txids rechecked against Bitcoin after the scan:
-            <b>8 had appeared, all in block 975,735</b> — the block mined while the scan was
-            running. A recency edge, not a method error.</li>
-        <li>A known ECX-only transaction (a verified split) returns 404 on Bitcoin, so the
-            test can see native activity; it simply found none in a 119-txid sample.</li>
-      </ul>
+      <div class="check"><b>Parser reproduces 3,600 of 3,600</b> explorer txids for block
+        986,900.</div>
+      <div class="check"><b>The cleaned set is clean at the sample level:</b> 60 random
+        survivors of the mempool filter were rechecked against Bitcoin; <b>0</b> were
+        confirmed replays.</div>
+      <div class="check"><b>The wECX balances sum to the supply exactly</b> — see §2. No
+        estimate, no sampling; every token account was read.</div>
     </div>
 
     <div class="card">
       <h3>Where this could be wrong</h3>
       <div class="limit"><b>Clustering is a heuristic.</b> Common-input ownership merges
         addresses that spend together, over-merges custodians and exchanges, and
-        under-merges a user's separate wallets. There is no ground truth.
-        83% of clusters are single addresses, largest is 78.</div>
+        under-merges a user's separate wallets. There is no ground truth. 77% of clusters
+        are single addresses; the largest is <b>868 addresses</b> — a consolidation, and
+        almost certainly one operator, not 868 people.</div>
       <div class="limit"><b>Taproot inputs reveal no pubkey</b>, so they cannot be
-        attributed. 696 of the 4,319 non-replay transactions have no attributable spender.</div>
-      <div class="limit"><b>Old replays.</b> The Bitcoin reference window is
-        973,600–975,734. A replay of an older Bitcoin transaction would be misclassified as
-        native.</div>
+        attributed. 795 of the 6,509 cleaned native transactions have no attributable
+        spender.</div>
+      <div class="limit"><b>The last week is contaminated.</b> 1,799 of the 5,538 entities
+        first appear between 30 Nov and 6 Dec. At the transaction level those are
+        indistinguishable from a custodian or OTC desk splitting customer BTC and selling
+        the ECX — the replay-harvesting pattern Coinholio described (~3,000 ECX by 5 Dec).
+        Through 29 Nov the cumulative count is <b>3,720</b>.</div>
       <div class="limit"><b>Not all native spends are "splits".</b> The set includes
         consolidations, gifts, moves to hardware wallets and GARP helper transactions.</div>
-      <div class="limit"><b>Addresses ≠ people.</b> 2,821 is an upper bound on entities and
+      <div class="limit"><b>Addresses ≠ people.</b> 5,538 is an upper bound on entities and
         an even looser bound on people.</div>
     </div>
   </section>
 
   <!-- ============================================================ 2 -->
   <section id="c2">
-    <h2 class="sec">2 · The wECX ladder: 845 → 529 → 276 → 164 → 73 → 24</h2>
-    <p class="claim">Claim: <b>164</b> Solana accounts hold at least one full ECX.
+    <h2 class="sec">2 · The wECX ladder: 888 → 473 → 242 → 152 → 66 → 26</h2>
+    <p class="claim">Claim: <b>152</b> Solana accounts hold at least one full ECX.
       <span class="badge b-meas">measured</span></p>
 
     <div class="card">
@@ -211,23 +250,22 @@ curl -s -X POST https://api.mainnet-beta.solana.com \
       <h3>What came out</h3>
       <table>
         <tr><th>Threshold</th><th class="n">Accounts</th><th class="n">Supply held</th></tr>
-        <tr><td>Ever held wECX</td><td class="n">845</td><td class="n">47,083.26</td></tr>
-        <tr><td>≥ 0.01 ECX</td><td class="n">529</td><td class="n">100.0%</td></tr>
-        <tr><td>≥ 0.1 ECX</td><td class="n">276</td><td class="n">100.0%</td></tr>
-        <tr><td>≥ 1 ECX</td><td class="n">164</td><td class="n">99.9%</td></tr>
-        <tr><td>≥ 10 ECX</td><td class="n">73</td><td class="n">99.3%</td></tr>
-        <tr><td>≥ 100 ECX</td><td class="n">24</td><td class="n">95.4%</td></tr>
+        <tr><td>Ever held wECX</td><td class="n">888</td><td class="n">47,083.25</td></tr>
+        <tr><td>≥ 0.01 ECX</td><td class="n">473</td><td class="n">100.0%</td></tr>
+        <tr><td>≥ 0.1 ECX</td><td class="n">242</td><td class="n">99.98%</td></tr>
+        <tr class="hi"><td>≥ 1 ECX</td><td class="n">152</td><td class="n">99.92%</td></tr>
+        <tr><td>≥ 10 ECX</td><td class="n">66</td><td class="n">99.27%</td></tr>
+        <tr><td>≥ 100 ECX</td><td class="n">26</td><td class="n">96.31%</td></tr>
       </table>
     </div>
 
     <div class="card">
       <h3>Why the numbers are trustworthy</h3>
-      <div class="check"><b>The balances sum to the supply exactly</b> — 47,083.26215308
-        from the accounts, 47,083.26215308 from <code>getTokenSupply</code>. No estimate,
-        no sampling; every account was read.</div>
-      <div class="check"><b>Account counts move slightly between reads</b> (2,341–2,352
-        accounts, 841–848 non-zero) as wallets open and close. The ladder is stable to
-        within a handful.</div>
+      <div class="check"><b>The balances sum to the supply exactly</b> — 47,083.24523167
+        from the accounts, 47,083.24523167 from <code>getTokenSupply</code>.</div>
+      <div class="check"><b>Account counts move slightly between reads</b> (2,275 token
+        accounts, 888 non-zero) as wallets open and close. The ladder is stable to within
+        a handful.</div>
     </div>
 
     <div class="card">
@@ -235,20 +273,23 @@ curl -s -X POST https://api.mainnet-beta.solana.com \
       <div class="limit"><b>A token account is not a person.</b> One wallet can hold
         several; one custodian can hold thousands of people's coins. Every figure is a
         count of accounts.</div>
-      <div class="limit"><b>Dust inflates the bottom.</b> 316 accounts hold less than
-        0.01 ECX, totalling 0.93 ECX — $43 across 300 distinct owners at 88 distinct
-        amounts, including 34 at zero. This is dusting, not ownership. That is why the
-        ladder starts at 0.01 and why 845 is not the headline.</div>
-      <div class="limit"><b>Pool vaults count as holders.</b> One of the 24 is the Orca
+      <div class="limit"><b>Dust inflates the bottom.</b> 415 accounts hold less than
+        0.01 ECX, totalling 1.03 ECX — about $20. This is dusting, not ownership. That is
+        why the ladder starts at 0.01 and why 888 is not the headline.</div>
+      <div class="warn"><b>The supply is fractional.</b> On 2 Dec the founder said
+        <b>~22,225 of 47,083 wECX (~47%) is unaccounted for</b> after the wrap-server
+        exploit, and declined to name the holders. Holder counts are token accounts, not
+        people with a redeemable claim. <span class="badge b-infer">claimed</span></div>
+      <div class="limit"><b>Pool vaults count as holders.</b> One of the 26 is the Orca
         pool itself. Removing it makes concentration worse, not better.</div>
     </div>
   </section>
 
   <!-- ============================================================ 3 -->
   <section id="c3">
-    <h2 class="sec">3 · Two wallets made 34% of trades, holding ~1 ECX</h2>
-    <p class="claim">Claim: in the last 300 trades, <b>two wallets made 103</b>; together
-      they hold <b>about 1 ECX</b>. <span class="badge b-meas">measured</span></p>
+    <h2 class="sec">3 · The market is 35 wallets, not hundreds</h2>
+    <p class="claim">Claim: in the last 24 hours there were <b>59 trades</b> from
+      <b>35 wallets</b>, median <b>$15</b>. <span class="badge b-meas">measured</span></p>
 
     <div class="card">
       <h3>Query</h3>
@@ -259,78 +300,90 @@ t=json.load(sys.stdin)['data']
 a=[(x['attributes']['tx_from_address'],x['attributes']['kind']) for x in t]
 c=collections.Counter(w for w,_ in a)
 print(len(a),'trades',len(c),'wallets',c.most_common(3))"</pre>
-      <p>Then check what those wallets own:</p>
-      <pre>curl -s -X POST https://api.mainnet-beta.solana.com \
-  -H 'Content-Type: application/json' \
-  -d '{"jsonrpc":"2.0","id":1,"method":"getTokenAccountsByOwner",
-       "params":["&lt;wallet&gt;",
-                 {"mint":"6ombVv3YMs9qpx1QkycD9XW8HKSfv7vGrCFX3cxCYMVY"},
-                 {"encoding":"jsonParsed"}]}'</pre>
+      <p>The pool endpoint gives the 24-hour counts directly; the trades endpoint gives
+         the wallet-level sample. Both agree at 59 transactions.</p>
     </div>
 
     <div class="card">
       <h3>What came out</h3>
       <table>
         <tr><th>Measure</th><th class="n">Value</th></tr>
-        <tr><td>Trades in sample</td><td class="n">300</td></tr>
-        <tr><td>Distinct wallets</td><td class="n">96</td></tr>
-        <tr><td>Trades by the top two</td><td class="n">52 + 51 = 103</td></tr>
-        <tr><td>Wallets that both bought and sold</td><td class="n">29</td></tr>
-        <tr><td>Median trade size</td><td class="n">$17</td></tr>
-        <tr><td>Top wallet's wECX balance</td><td class="n">1.08</td></tr>
-        <tr><td>Second wallet's wECX balance</td><td class="n">0 (no account)</td></tr>
+        <tr><td>24h buys / sells</td><td class="n">30 / 29</td></tr>
+        <tr><td>24h buyers / sellers</td><td class="n">18 / 20</td></tr>
+        <tr><td>Distinct wallets</td><td class="n">35</td></tr>
+        <tr><td>Trades by the top two</td><td class="n">7 + 4 = 11 (18.6%)</td></tr>
+        <tr><td>Wallets that both bought and sold</td><td class="n">3</td></tr>
+        <tr><td>Median trade size</td><td class="n">$15.03</td></tr>
+        <tr><td>24h volume</td><td class="n">$17,012</td></tr>
+        <tr><td>Pool liquidity</td><td class="n">$707,687</td></tr>
+        <tr><td>wECX price</td><td class="n">$19.79 (−8.9%)</td></tr>
       </table>
     </div>
 
     <div class="card">
       <h3>Where this could be wrong</h3>
-      <div class="limit"><b>300 trades ≈ 22 hours</b>, not 24. The 24-hour figures
-        (108 buyers, 85 sellers, 193 wallets) come from a different endpoint and a
-        different window; the true union of buyers and sellers is between 108 and 193.</div>
-      <div class="limit"><b>"Bot" is an inference.</b> The evidence is trade frequency
-        (52 and 51 trades in 22 hours) and near-zero inventory. Automated, certainly;
-        whether arbitrage, routing or market-making is unknown.</div>
-      <div class="limit"><b>A single sample.</b> One 300-trade window on one day. Trade
-        concentration should be re-measured over several days before being treated as
-        structural.</div>
+      <div class="limit"><b>One day, one pool.</b> The sample is the most recent 24 hours on
+        Orca. It is a snapshot, not a trend. Trade concentration should be re-measured
+        across several days before being treated as structural.</div>
+      <div class="limit"><b>"Bot" is an inference.</b> The top wallets traded 7 and 4 times
+        in 24 hours; that is consistent with routing or arbitrage, but nothing proves it.</div>
+      <div class="limit"><b>The market is not the whole story.</b> Native ECX also trades
+        through SideShift and OTC; neither publishes a book. This measures the visible
+        Solana market, which is the only one with continuous quotes.</div>
     </div>
   </section>
 
   <!-- ============================================================ 4 -->
   <section id="c4">
-    <h2 class="sec">4 · 24 accounts hold 95% of supply</h2>
-    <p class="claim">Claim: the top three accounts hold <b>69.7%</b> of wECX, one of which
+    <h2 class="sec">4 · 26 accounts hold 96% — and 47% of supply is unaccounted</h2>
+    <p class="claim">Claim: the top three accounts hold <b>63.3%</b> of wECX, one of which
       is the pool. <span class="badge b-meas">measured</span></p>
 
     <div class="card">
       <h3>What came out</h3>
       <table>
         <tr><th>Account</th><th class="n">wECX</th><th class="n">Share</th></tr>
-        <tr><td>Largest wallet (unlabeled)</td><td class="n">12,049.11</td><td class="n">25.6%</td></tr>
-        <tr><td>Orca pool vault</td><td class="n">12,014.77</td><td class="n">25.5%</td></tr>
-        <tr><td>Third-largest wallet</td><td class="n">8,750.32</td><td class="n">18.6%</td></tr>
-        <tr><td><b>Those three</b></td><td class="n"><b>32,814.20</b></td><td class="n"><b>69.7%</b></td></tr>
-        <tr><td>Everyone else (842 accounts)</td><td class="n">14,269.06</td><td class="n">30.3%</td></tr>
+        <tr><td>Orca pool vault</td><td class="n">18,155.49</td><td class="n">38.56%</td></tr>
+        <tr><td>Largest wallet (unlabeled)</td><td class="n">6,700.64</td><td class="n">14.23%</td></tr>
+        <tr><td>Third-largest wallet</td><td class="n">4,951.17</td><td class="n">10.52%</td></tr>
+        <tr class="hi"><td><b>Those three</b></td><td class="n"><b>29,807.29</b></td><td class="n"><b>63.31%</b></td></tr>
+        <tr><td>Everyone else (885 accounts)</td><td class="n">17,275.95</td><td class="n">36.69%</td></tr>
       </table>
-      <p>How the pool vault was identified: its balance (12,014.77) matches the pool's
-         wECX reserve as reported by DexScreener (12,050), and CoinMarketCap labels that
-         same row with the pool address <code>7T4xAj…</code>.</p>
+      <p>How the pool vault was identified: its balance (18,155.49) matches the pool's
+         wECX reserve as reported by DexScreener (18,155), and GeckoTerminal labels the
+         pair with the pool address <code>7T4xAj…</code>.</p>
+      <p>Remove the pool and concentration gets <i>worse</i>, not better: the next two
+         wallets hold <b>40.3%</b> of the remaining float.</p>
+    </div>
+
+    <div class="card">
+      <h3>The number that changes how to read everything else</h3>
+      <p>On <b>2 December</b> the founder said the wrap server had been hacked and that
+         <b>~22,225 of 47,083 wECX (~47%) is unaccounted for</b>. He declined to say who
+         holds it, called proof of reserves moot (<i>"new wECX could be minted at any
+         time"</i>), and offered to sell insurance on the peg. <span class="badge b-infer">claimed</span></p>
+      <p>So the holder ladder is a count of <b>token accounts</b>, not of people with a
+         redeemable claim. Some of the top 26 are the pool, some are the operator, and some
+         may be the exploit. The census's standing caveat — wallets, not people — is doing
+         much more work in December than it did in November.</p>
     </div>
 
     <div class="card">
       <h3>Where this could be wrong</h3>
-      <div class="limit"><b>The largest wallet is unidentified.</b> No labels exist on
-        Solana. The wrap operator held ~15,000 wECX before the exploit (his own account),
-        which is the same order of magnitude — that is circumstantial, not evidence.</div>
+      <div class="limit"><b>The wallets are unidentified.</b> No labels exist on Solana.
+        The largest non-pool wallet held a similar order of magnitude to the operator's
+        pre-exploit balance — circumstantial, not evidence.</div>
       <div class="limit"><b>Other pools are not excluded.</b> Meteora launchpad pairs also
-        quote wECX; their vaults are inside the 842 "everyone else".</div>
+        quote wECX; their vaults are inside the "everyone else".</div>
+      <div class="limit"><b>The 47% is a claim, not an audit.</b> It is the operator's own
+        account, given in a Telegram message. No proof of reserves has been published.</div>
     </div>
   </section>
 
   <!-- ============================================================ 5 -->
   <section id="c5">
     <h2 class="sec">5 · The two populations cannot be linked</h2>
-    <p class="claim">Claim: 2,821 and 845 are <b>separate censuses</b>, not a funnel.
+    <p class="claim">Claim: 5,538 and 888 are <b>separate censuses</b>, not a funnel.
       <span class="badge b-meas">structural</span></p>
 
     <div class="card">
@@ -350,26 +403,66 @@ print(len(a),'trades',len(c),'wallets',c.most_common(3))"</pre>
     </div>
   </section>
 
-  <!-- ============================================================ 6 -->
-  <section id="faq">
-    <h2 class="sec">6 · Questions this will attract</h2>
+  <!-- ============================================================ changed -->
+  <section id="changed">
+    <h2 class="sec">6 · What changed since 14 November</h2>
+    <p class="claim">The first census read 14 Nov 2026. This one reads 7 Dec — 23 days
+      later, and one exploit, one exchange closure and one market collapse later.</p>
 
     <div class="card">
-      <h3>CoinMarketCap says 710 holders. You say 845.</h3>
+      <table>
+        <tr><th>Metric</th><th class="n">14 Nov</th><th class="n">7 Dec</th><th class="n">Change</th></tr>
+        <tr><td>L1 entities (ever)</td><td class="n">2,821</td><td class="n">5,538</td><td class="n">+96%</td></tr>
+        <tr><td>wECX accounts (ever)</td><td class="n">845</td><td class="n">888</td><td class="n">+5%</td></tr>
+        <tr><td>Hold ≥ 0.01</td><td class="n">529</td><td class="n">473</td><td class="n">−11%</td></tr>
+        <tr><td>Hold ≥ 0.1</td><td class="n">276</td><td class="n">242</td><td class="n">−12%</td></tr>
+        <tr class="hi"><td>Hold ≥ 1</td><td class="n">164</td><td class="n">152</td><td class="n">−7%</td></tr>
+        <tr><td>Hold ≥ 10</td><td class="n">73</td><td class="n">66</td><td class="n">−10%</td></tr>
+        <tr><td>Hold ≥ 100</td><td class="n">24</td><td class="n">26</td><td class="n">+8%</td></tr>
+        <tr><td>Dust (&lt; 0.01)</td><td class="n">317</td><td class="n">415</td><td class="n">+31%</td></tr>
+        <tr><td>wECX price</td><td class="n">~$46.88</td><td class="n">$19.79</td><td class="n">−58%</td></tr>
+        <tr><td>24h volume</td><td class="n">~$389k</td><td class="n">$17.0k</td><td class="n">−96%</td></tr>
+        <tr><td>24h traders</td><td class="n">193*</td><td class="n">35</td><td class="n">—</td></tr>
+      </table>
+      <p style="margin-top:12px">* the November figure came from a different endpoint and
+         window; the true union of buyers and sellers was between 108 and 193. The
+         November L1 count also used the block-prefix filter but <i>not</i> the mempool
+         filter, so part of the +96% is method and part is the final-week spike. The
+         like-for-like comparison is 2,821 → 3,720 through 29 Nov (+32%).</p>
+    </div>
+
+    <div class="card">
+      <h3>The pattern</h3>
+      <p><b>Claims up, holders down, dust up, price down, volume down.</b> More wallets,
+         fewer owners. That is not adoption; it is distribution of a shrinking claim.</p>
+      <p>The divergence is the finding. A claim is free and one-time; a position costs
+         capital and carries risk. ECX is still good at attracting the first and is no
+         longer attracting the second.</p>
+      <div class="warn"><b>Do not over-read the L1 jump.</b> The last week added 1,799
+         entities and 1,835 transactions — a spike, not a trend. Through 29 Nov the
+         cumulative count was 3,720. The final week is exactly the period in which
+         replay-harvested custodian withdrawals would show up as new "splitters".</div>
+    </div>
+  </section>
+
+  <!-- ============================================================ FAQ -->
+  <section id="faq">
+    <h2 class="sec">7 · Questions this will attract</h2>
+
+    <div class="card">
+      <h3>CoinMarketCap says ~710 holders. You say 888.</h3>
       <p>Different thresholds on the same object. CMC's number is an indexed count that
-         lags and drops some dust; 845 is every token account with a non-zero balance, read
-         directly from the mint. Excluding dust below 0.01 ECX gives <b>529</b> — below
-         CMC's 710. So the two figures bracket the truth rather than contradict each other:
-         somewhere between 529 and 845 accounts hold something, depending on where you draw
-         the dust line.</p>
+         lags and drops some dust; 888 is every token account with a non-zero balance, read
+         directly from the mint. Excluding dust below 0.01 ECX gives <b>473</b> — below
+         CMC's figure. The two bracket the truth rather than contradict each other.</p>
     </div>
 
     <div class="card">
       <h3>Out of how many possible holders?</h3>
       <p>About <b>20,000,000 ECX claims</b> existed at the fork, because ECX copied the
-         Bitcoin UTXO set. That number is deliberately not used as a denominator anywhere
-         in the one-pager: it is a property of the fork, not a measure of interest, and any
-         "0.1% adoption" ratio built on it would be an artifact.</p>
+         Bitcoin UTXO set. That number is deliberately never used as a denominator: it is a
+         property of the fork, not a measure of interest, and any "0.03% adoption" ratio
+         built on it would be an artifact.</p>
     </div>
 
     <div class="card">
@@ -377,42 +470,99 @@ print(len(a),'trades',len(c),'wallets',c.most_common(3))"</pre>
       <p>Because they are not ECX activity. A replayed transaction has the same txid, the
          same inputs, the same signatures and the same outputs as a Bitcoin transaction —
          it is the same bytes, valid on both chains because the coin was never split. Of
-         <b>522,604</b> transactions spending a pre-fork coin, <b>518,285</b> exist on
+         <b>1,101,438</b> transactions spending a pre-fork coin, <b>1,093,686</b> exist on
          Bitcoin. Counting them would mean counting Bitcoin's users as ECX's.</p>
+    </div>
+
+    <div class="card">
+      <h3>Why remove transactions just because they are in Bitcoin's mempool?</h3>
+      <p>A pending Bitcoin transaction is still a Bitcoin transaction. Most of the 1,243
+         are withdrawals broadcast to Bitcoin that had not confirmed and were replayed onto
+         ECX. They are not evidence that someone chose ECX. The filter is conservative: it
+         may remove a few genuine ECX transactions that someone also broadcast to Bitcoin,
+         which biases the native count <i>down</i>, not up.</p>
+    </div>
+
+    <div class="card">
+      <h3>Why is 5,538 so much higher than the 2,821 in November?</h3>
+      <p>Mostly two things. The claim campaign kept running: the cumulative count reached
+         3,720 by 29 Nov. And the last week added 1,799 entities, which is the period when
+         replay-harvested custodian withdrawals would look like new splitters. Both are in
+         the number; only the first is organic. The 5,538 is an upper bound, and the page
+         says so.</p>
     </div>
   </section>
 
-  <!-- ============================================================ 7 -->
+  <!-- ============================================================ raw -->
   <section id="raw">
-    <h2 class="sec">7 · Raw exports</h2>
+    <h2 class="sec">8 · Raw exports</h2>
     <div class="card">
       <h3>Files produced by this analysis</h3>
       <table>
         <tr><th>File</th><th>Contents</th></tr>
-        <tr><td><code>ecx-blocks.csv</code></td><td>10,482 rows: height, time, tx count, size, weight, difficulty</td></tr>
-        <tr><td><code>native-full.jsonl</code></td><td>16,200 rows: every attributable input to a native tx</td></tr>
-        <tr><td><code>native-vals.jsonl</code></td><td>3,623 rows: outputs and values for every native tx</td></tr>
-        <tr><td><code>reuse.jsonl</code></td><td>41,310 rows: outputs paying a known spender address</td></tr>
-        <tr><td><code>holder-curve.json</code></td><td>845 balances plus the bucket table</td></tr>
+        <tr><td><code>ecx-blocks.csv</code></td><td>13,207 rows: height, time, tx count, size, weight, difficulty</td></tr>
+        <tr><td><code>native-full.clean.jsonl</code></td><td>15,273 rows: every attributable input to a cleaned native tx</td></tr>
+        <tr><td><code>native-vals.clean.jsonl</code></td><td>6,509 rows: outputs and values for every cleaned native tx</td></tr>
+        <tr><td><code>entity-stats.json</code></td><td>cluster count, value buckets, weekly native tx counts</td></tr>
+        <tr><td><code>holders-and-market.json</code></td><td>888 balances, ladder, top 20, 24h market and trade sample</td></tr>
+        <tr><td><code>clean-summary.json</code></td><td>the mempool filter: 7,752 → 6,509</td></tr>
       </table>
-      <p style="margin-top:12px">Scripts: <code>ecx-chain-index.py</code>,
-        <code>ecx-replay-classify.py</code>, <code>ecx-tier3-capture.py</code>,
-        <code>ecx-wecx-holders.py</code>. All read-only against public endpoints; no keys,
-        no credentials.</p>
+      <p style="margin-top:12px">Scripts: <code>ecx-census-refresh.py</code> (index, BTC
+        set, scan, stats), <code>census-clean.py</code> (mempool replay filter),
+        <code>census-holders.py</code>, <code>census-build.py</code>,
+        <code>census-render.py</code>. All read-only against public endpoints; no keys, no
+        credentials.</p>
     </div>
   </section>
 
   <footer>
     <b>One thing this page cannot do:</b> turn addresses into people. Every count here is
-    an upper bound on a population of wallets. The honest sentence is "at most 2,821
-    entities and at most 845 accounts", and the operative word is <i>at most</i>.<br><br>
+    an upper bound on a population of wallets. The honest sentence is "at most 5,538
+    entities and at most 888 accounts", and the operative word is <i>at most</i>.<br><br>
     <b>Corrections welcome.</b> If a query above returns something different from the
     number beside it, the page is wrong and should be fixed — that is the point of
     publishing the queries rather than the conclusions.
   </footer>
 
 </div>
+<script>
+(function(){
+  var fork = 973728, forkTs = Date.parse("2026-10-29T18:59:55Z");
+  function fmt(n){ return n.toLocaleString(); }
+  function days(){ return ((Date.now() - forkTs) / 86400000).toFixed(1); }
+
+  // Same-origin daily data, if the refresh workflow has run.
+  fetch("live.json", {cache:"no-store"}).then(function(r){
+    if(!r.ok) throw 0; return r.json();
+  }).then(function(d){
+    if(d.ecx_tip){
+      document.getElementById("lb-tip").textContent = fmt(d.ecx_tip);
+      document.getElementById("lb-blocks").textContent = fmt(d.ecx_tip - fork);
+    }
+    if(d.market){
+      document.getElementById("lb-price").textContent = "$" + d.market.price_usd.toFixed(2);
+      document.getElementById("lb-vol").textContent =
+        "$" + (d.market.volume_24h_usd/1000).toFixed(1) + "k";
+      if(d.market.txns_24h && d.market.txns_24h.unique_traders)
+        document.getElementById("lb-traders").textContent = d.market.txns_24h.unique_traders;
+    }
+    if(d.read_at_utc){
+      document.getElementById("lb-label").textContent =
+        "live · updated " + d.read_at_utc.slice(0,10);
+    }
+    document.getElementById("lb-days").textContent = days();
+  }).catch(function(){
+    // Fall back to the explorer for the one value that allows CORS.
+    fetch("https://explorer.ecash.com/api/blocks/tip/height", {cache:"no-store"})
+      .then(function(r){ return r.json(); })
+      .then(function(tip){
+        tip = parseInt(tip, 10);
+        document.getElementById("lb-tip").textContent = fmt(tip);
+        document.getElementById("lb-blocks").textContent = fmt(tip - fork);
+        document.getElementById("lb-days").textContent = days();
+      }).catch(function(){});
+  });
+})();
+</script>
 </body>
 </html>
-
-

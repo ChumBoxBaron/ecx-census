@@ -1,0 +1,188 @@
+{
+ "read_at": "2026-12-07",
+ "read_at_utc": "2026-12-07T15:28:56Z",
+ "headline": {
+  "kicker": "ECX \u00b7 39 days after the fork",
+  "title": [
+   "More wallets.",
+   "Fewer holders."
+  ],
+  "sub": "Two separate censuses of two separate acts. The wallets that split ECX grew by about a third \u2014 then spiked in the final week. The accounts holding a whole coin fell. Both are upper bounds \u2014 wallets, not people.",
+  "pair": [
+   {
+    "n": "5,538",
+    "t": "entities have split ECX from their bitcoin",
+    "u": "L1 wallet work \u00b7 cumulative"
+   },
+   {
+    "n": "152",
+    "t": "accounts hold at least one full ECX",
+    "u": "wECX, on Solana"
+   }
+  ],
+  "rule": "Different keys, no shared identifiers \u2014 not a funnel, not a conversion",
+  "l1_entities": 5538,
+  "l1_entities_label": "5,538"
+ },
+ "ladder": [
+  {
+   "label": "Ever held wECX",
+   "accounts": 888
+  },
+  {
+   "label": "\u2265 0.01 ECX",
+   "accounts": 473
+  },
+  {
+   "label": "\u2265 0.1 ECX",
+   "accounts": 242
+  },
+  {
+   "label": "\u2265 1 ECX",
+   "accounts": 152
+  },
+  {
+   "label": "\u2265 10 ECX",
+   "accounts": 66
+  },
+  {
+   "label": "\u2265 100 ECX",
+   "accounts": 26
+  }
+ ],
+ "notes": [
+  {
+   "title": "The market is 35 wallets",
+   "body": "59 trades in 24 hours, 35 wallets, median trade $15. A $17k day on a $708k pool."
+  },
+  {
+   "title": "26 accounts hold 96%",
+   "body": "The top three hold 63% of supply, one of them the pool. The big wallets got bigger while the count fell."
+  },
+  {
+   "title": "A third is a test",
+   "body": "32% of native transactions move less than 0.01 ECX \u2014 about 20 cents. The median is 0.05 ECX, about a dollar. Claims, not positions."
+  },
+  {
+   "title": "47% of supply is unaccounted",
+   "body": "The wrap server was drained in November. Holder counts are token accounts, not people with a redeemable claim."
+  }
+ ],
+ "footer": "Method, queries and raw exports on the proof page. Figures read 7 Dec 2026; the chain tip and days-since-fork refresh on load. Not financial advice.",
+ "facts": {
+  "l1": {
+   "entities": 5538,
+   "entities_through_2026_11_29": 3720,
+   "addresses": 11330,
+   "native_txs": 5714,
+   "single_address_clusters": 4287,
+   "largest_cluster": 868,
+   "total_moved": 34592.8125,
+   "median_value": 0.050039,
+   "buckets": [
+    {
+     "label": "<0.01",
+     "txs": 1824,
+     "coins": 4.3118
+    },
+    {
+     "label": "0.01-0.1",
+     "txs": 1505,
+     "coins": 61.6925
+    },
+    {
+     "label": "0.1-1",
+     "txs": 1395,
+     "coins": 522.9531
+    },
+    {
+     "label": "1-10",
+     "txs": 806,
+     "coins": 2450.5443
+    },
+    {
+     "label": "10-100",
+     "txs": 151,
+     "coins": 4440.5442
+    },
+    {
+     "label": "100-1000",
+     "txs": 18,
+     "coins": 6848.5991
+    },
+    {
+     "label": "1000+",
+     "txs": 15,
+     "coins": 20264.1675
+    }
+   ],
+   "mempool_replays_removed": 1243,
+   "native_txs_before_cleaning": 7752
+  },
+  "holders": {
+   "accounts_total": 2275,
+   "accounts_nonzero": 888,
+   "supply": 47083.24523167,
+   "top3_share": 63.31,
+   "pool_share": 38.56,
+   "dust_accounts": 415,
+   "dust_coins": 1.028289
+  },
+  "market": {
+   "price_usd": 19.78516333528576,
+   "fdv_usd": 931550.032057437,
+   "liquidity_usd": 707687.2125,
+   "volume_24h_usd": 17011.6062931404,
+   "change_24h_pct": -8.872,
+   "txns_24h": {
+    "buys": 30,
+    "sells": 29,
+    "buyers": 18,
+    "sellers": 20,
+    "unique_traders": 35
+   }
+  },
+  "trades": {
+   "sample": 59,
+   "distinct_wallets": 35,
+   "top_wallets": [
+    [
+     "D7JcphRouqJmxVkxnwPkvyWfxfYdEJvuBZMnmUAnASpR",
+     7
+    ],
+    [
+     "AyqF2thqmHuwf2d4DsPstKbr4HnFeWz3ikcYVzrRHebd",
+     4
+    ],
+    [
+     "ABNL41SwMLVRaCq6okEWsWyvLwm56nazUNwMrTHgmuyf",
+     3
+    ],
+    [
+     "EchZjCYbWSPJu9RDNErGiLeBup7Nvv8cF6Uu5ry5Qnfj",
+     3
+    ],
+    [
+     "Abow1y6yHcJg8jbRpwYVXZR3woZ5aQdsuLJmvJhN5uco",
+     3
+    ]
+   ],
+   "top2_share_pct": 18.6,
+   "both_sides": 3,
+   "median_usd": 15.03,
+   "total_usd": 17011.61,
+   "oldest": "2026-12-06T16:07:02Z",
+   "newest": "2026-12-07T15:16:54Z"
+  },
+  "chain": {
+   "tip": 986935,
+   "blocks": 13207,
+   "span_days": 38.76,
+   "avg_block_seconds": 253.6,
+   "empty_pct": 61.64,
+   "gaps_gt_1h": 164,
+   "difficulty_last": 79919626764.39551,
+   "total_tx": 4843460
+  }
+ }
+}

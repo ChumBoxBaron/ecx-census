@@ -1,0 +1,21 @@
+{
+ "read_at_utc": "2026-12-07T16:20:17Z",
+ "fork_height": 973728,
+ "fork_time_utc": "2026-10-29T18:59:55Z",
+ "ecx_tip": 986935,
+ "blocks_since_fork": 13207,
+ "wecx_supply": 47083.24523167,
+ "market": {
+  "price_usd": 20.18349555030046,
+  "liquidity_usd": 702162.4374,
+  "volume_24h_usd": 10031.182793668,
+  "change_24h_pct": -4.161,
+  "txns_24h": {
+   "buys": 29,
+   "sells": 29,
+   "buyers": 18,
+   "sellers": 20,
+   "unique_traders": 35
+  }
+ }
+}
