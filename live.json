@@ -1,9 +1,21 @@
 {
- "read_at_utc": "2026-12-10T02:57:21Z",
+ "read_at_utc": "2026-12-11T05:50:06Z",
  "fork_height": 973728,
  "fork_time_utc": "2026-10-29T18:59:55Z",
- "ecx_tip": 986945,
- "blocks_since_fork": 13217,
- "wecx_supply": 47083.24523167,
- "market_error": "HTTP Error 429: Too Many Requests"
+ "ecx_tip": 986974,
+ "blocks_since_fork": 13246,
+ "wecx_supply": 47083.23866682,
+ "market": {
+  "price_usd": 18.35305650740526,
+  "liquidity_usd": 677272.5414,
+  "volume_24h_usd": 30505.9951116349,
+  "change_24h_pct": -9.904,
+  "txns_24h": {
+   "buys": 44,
+   "sells": 32,
+   "buyers": 26,
+   "sellers": 15,
+   "unique_traders": 36
+  }
+ }
 }
