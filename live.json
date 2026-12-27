@@ -1,21 +1,21 @@
 {
- "read_at_utc": "2026-12-26T17:39:02Z",
+ "read_at_utc": "2026-12-27T18:01:31Z",
  "fork_height": 973728,
  "fork_time_utc": "2026-10-29T18:59:55Z",
- "ecx_tip": 988510,
- "blocks_since_fork": 14782,
+ "ecx_tip": 988591,
+ "blocks_since_fork": 14863,
  "wecx_supply": 50000.23064787,
  "market": {
-  "price_usd": 15.120768204487876,
-  "liquidity_usd": 620672.2615,
-  "volume_24h_usd": 3739.9451408904,
-  "change_24h_pct": -1.933,
+  "price_usd": 14.87206912562282,
+  "liquidity_usd": 619882.8928,
+  "volume_24h_usd": 2874.7494594321,
+  "change_24h_pct": -1.516,
   "txns_24h": {
-   "buys": 20,
-   "sells": 51,
-   "buyers": 14,
-   "sellers": 16,
-   "unique_traders": 24
+   "buys": 5,
+   "sells": 42,
+   "buyers": 4,
+   "sellers": 10,
+   "unique_traders": 11
   }
  }
 }
